@@ -226,9 +226,6 @@ importers:
       '@project8/api-hooks':
         specifier: workspace:*
         version: link:../../packages/api-hooks
-      '@project8/domain':
-        specifier: workspace:*
-        version: link:../../packages/domain
       '@tanstack/react-query':
         specifier: ^5.108.4
         version: 5.108.4(@types/react@19.2.2)(react@19.2.0)
@@ -311,6 +308,9 @@ importers:
       '@project8/api':
         specifier: workspace:*
         version: link:../../apps/api
+      '@project8/domain':
+        specifier: workspace:*
+        version: link:../domain
       '@tanstack/react-query':
         specifier: ^5.108.4
         version: 5.108.4(@types/react@19.2.18)(react@19.2.0)

@@ -9,6 +9,7 @@
 	},
 	"dependencies": {
 		"@project8/api": "workspace:*",
+		"@project8/domain": "workspace:*",
 		"hono": "^4.13.8"
 	},
 	"peerDependencies": {

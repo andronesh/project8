@@ -13,11 +13,7 @@ export function useEmailsPaginatedQuery() {
 				throw new Error("Failed to fetch all emails");
 			}
 
-			// TODO: use propper DTO via Honojs InferResponseType
-			return (await response.json()).map((email) => ({
-				...email,
-				createdAt: new Date(email.createdAt),
-			}));
+			return response.json();
 		},
 	});
 }

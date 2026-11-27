@@ -1,25 +1,25 @@
-import { Issue } from "@project8/domain/types";
+import { IssueDto } from "@project8/api-hooks/types";
 import { useState } from "react";
 import IssueEditForm from "./IssueEditForm";
 import IssueChildrenList from "./IssueChildrenList";
 
 type Props = {
-	issue: Issue;
+	issue: IssueDto;
 	className?: string;
 	onEditRequested: () => void;
-	onChildrenChanged?: (newChildren: Issue[]) => void;
+	onChildrenChanged?: (newChildren: IssueDto[]) => void;
 };
 
 export default function IssueDetailed(props: Props) {
 	const [childIssueEditFromVisible, setChildIssueEditFromVisible] = useState(false);
-	const [childIssueUA, setChildIssueUA] = useState<Issue>();
+	const [childIssueUA, setChildIssueUA] = useState<IssueDto>();
 
 	const initChildCreation = () => {
 		setChildIssueUA(undefined);
 		setChildIssueEditFromVisible(true);
 	};
 
-	const initChildEdition = (child: Issue) => {
+	const initChildEdition = (child: IssueDto) => {
 		setChildIssueUA(child);
 		setChildIssueEditFromVisible(true);
 	};

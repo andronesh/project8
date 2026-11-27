@@ -1,11 +1,11 @@
-import { Project } from "@project8/domain/types";
+import { ProjectDto } from "@project8/api-hooks/types";
 import { FormEvent, useState } from "react";
 import InputTextLabeled from "../common/form/InputTextLabeled";
 import InputCheckbox from "../common/form/InputCheckbox";
 import { useCreateProjectMutation, useUpdateProjectMutation } from "@project8/api-hooks/hooks/useProjectMutations";
 
 type Props = {
-	project: Project | undefined;
+	project: ProjectDto | undefined;
 	onCancel: () => void;
 	onDone: () => void;
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { Issue, Section } from "@project8/domain/types";
+import { IssueDto, SectionDto } from "@project8/api-hooks/types";
 import LoadingSpinner from "../common/LoadingSpinner";
 import PlusIcon from "../common/icons/PlusIcon";
 import IssueCompact from "../issue/IssueCompact";
@@ -10,8 +10,8 @@ import { Droppable } from "@hello-pangea/dnd";
 
 export type SectionViewModel = {
 	id: number | null;
-	entity?: Section;
-	issues: Issue[];
+	entity?: SectionDto;
+	issues: IssueDto[];
 	isLoading: boolean;
 };
 
@@ -20,7 +20,7 @@ type Props = {
 	viewModel: SectionViewModel;
 	droppableId: string;
 	onInitIssueCreation: () => void;
-	onClickOnIssue: (issue: Issue) => void;
+	onClickOnIssue: (issue: IssueDto) => void;
 };
 
 export default function SectionColumnDroppable(props: Props) {
@@ -52,7 +52,7 @@ export default function SectionColumnDroppable(props: Props) {
 						</div>
 					)}
 					{/* {isError && <div className="text-white bg-red-700 text-xl font-bold">Failed to load issues</div>} */}
-					{props.viewModel.issues?.map((issue: Issue, index: number) => (
+					{props.viewModel.issues?.map((issue: IssueDto, index: number) => (
 						<DraggableWrapper key={issue.id} draggableId={issue.id.toString()} index={index} className={`my-1 rounded-lg`}>
 							<IssueCompact
 								issue={issue}

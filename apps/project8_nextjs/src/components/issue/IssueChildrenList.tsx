@@ -1,11 +1,11 @@
 import IssueCompact from "./IssueCompact";
 import LoadingSpinner from "../common/LoadingSpinner";
 import { useIssuesByParent } from "@project8/api-hooks/hooks/useIssuesQueries";
-import { Issue } from "@project8/domain/types";
+import { IssueDto } from "@project8/api-hooks/types";
 
 type Props = {
 	parentId: number;
-	onClick: (children: Issue) => void;
+	onClick: (children: IssueDto) => void;
 };
 
 export default function IssueChildrenList(props: Props) {

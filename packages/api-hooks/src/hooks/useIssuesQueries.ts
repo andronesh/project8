@@ -16,12 +16,7 @@ export function useIssuesByProject(projectId: number) {
 				throw new Error("Failed to fetch issues for project with id=" + projectId);
 			}
 
-			// TODO: use propper DTO via Honojs InferResponseType
-			return (await response.json()).map((issue) => ({
-				...issue,
-				createdAt: new Date(issue.createdAt),
-				updatedAt: issue.updatedAt ? new Date(issue.updatedAt) : null,
-			}));
+			return response.json();
 		},
 	});
 }
@@ -41,12 +36,7 @@ export function useIssuesByProjectSection(projectId: number, sectionId: number |
 				throw new Error("Failed to fetch issues for section with id=" + sectionId + " in project with id=" + projectId);
 			}
 
-			// TODO: use propper DTO via Honojs InferResponseType
-			return (await response.json()).map((issue) => ({
-				...issue,
-				createdAt: new Date(issue.createdAt),
-				updatedAt: issue.updatedAt ? new Date(issue.updatedAt) : null,
-			}));
+			return response.json();
 		},
 	});
 }
@@ -64,12 +54,7 @@ export function useIssuesByParent(parentId: number) {
 				throw new Error("Failed to fetch children for issue with id=" + parentId);
 			}
 
-			// TODO: use propper DTO via Honojs InferResponseType
-			return (await response.json()).map((issue) => ({
-				...issue,
-				createdAt: new Date(issue.createdAt),
-				updatedAt: issue.updatedAt ? new Date(issue.updatedAt) : null,
-			}));
+			return response.json();
 		},
 	});
 }

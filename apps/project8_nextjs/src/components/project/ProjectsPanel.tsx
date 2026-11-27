@@ -1,6 +1,6 @@
 "use client";
 
-import { Project } from "@project8/domain/types";
+import { ProjectDto } from "@project8/api-hooks/types";
 import { Dialog, Transition } from "@headlessui/react";
 import { Fragment, useState } from "react";
 import IssuesPanel from "../issue/IssuesPanel";
@@ -10,7 +10,7 @@ import { useAllProjectsQuery } from "@project8/api-hooks/hooks/useAllProjectsQue
 import LoadingSpinner from "../common/LoadingSpinner";
 
 export default function ProjectsPanel() {
-	const [selectedProject, selectProject] = useState<Project>();
+	const [selectedProject, selectProject] = useState<ProjectDto>();
 	const [isEditFormOpen, setEditFormOpen] = useState(false);
 
 	const { data, isFetching, isError } = useAllProjectsQuery();
@@ -24,7 +24,7 @@ export default function ProjectsPanel() {
 		setEditFormOpen(true);
 	};
 
-	const showEditForm = (project: Project) => {
+	const showEditForm = (project: ProjectDto) => {
 		selectProject(project);
 		setEditFormOpen(true);
 	};
@@ -53,7 +53,7 @@ export default function ProjectsPanel() {
 							<LoadingSpinner className="flex w-3/4 justify-around" />
 						</div>
 					)}
-					{data?.map((project: Project) => (
+					{data?.map((project: ProjectDto) => (
 						<li key={project.id} className="mb-2">
 							<div
 								className={`group flex w-full items-center justify-between rounded-lg px-3 py-2 text-white transition duration-75 hover:cursor-pointer ${

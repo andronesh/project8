@@ -1,8 +1,8 @@
-import { Issue } from "@project8/domain/types";
+import { IssueDto } from "@project8/api-hooks/types";
 import IssueChildrenList from "./IssueChildrenList";
 
 type Props = {
-	issue: Issue;
+	issue: IssueDto;
 	isSelected: boolean;
 	onClick: () => void;
 	className?: string;

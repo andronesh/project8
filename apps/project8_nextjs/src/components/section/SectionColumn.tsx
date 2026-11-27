@@ -1,6 +1,6 @@
 "use client";
 
-import { Issue, Section } from "@project8/domain/types";
+import { IssueDto, SectionDto } from "@project8/api-hooks/types";
 import LoadingSpinner from "../common/LoadingSpinner";
 import PlusIcon from "../common/icons/PlusIcon";
 import IssueCompact from "../issue/IssueCompact";
@@ -8,9 +8,9 @@ import { useIssuesByProjectSection } from "@project8/api-hooks/hooks/useIssuesQu
 
 type Props = {
 	projectId: number;
-	section?: Section;
+	section?: SectionDto;
 	onInitIssueCreation: () => void;
-	onClickOnIssue: (issue: Issue) => void;
+	onClickOnIssue: (issue: IssueDto) => void;
 };
 
 export default function SectionColumn(props: Props) {
@@ -33,7 +33,7 @@ export default function SectionColumn(props: Props) {
 				</div>
 				{isFetching && <LoadingSpinner className="mb-2 flex h-14 justify-around" />}
 				{isError && <div className="bg-red-700 text-xl font-bold text-white">Failed to load issues</div>}
-				{data?.map((issue: Issue) => (
+				{data?.map((issue: IssueDto) => (
 					<IssueCompact key={issue.id} issue={issue} isSelected={false} onClick={() => props.onClickOnIssue(issue)} />
 				))}
 			</div>

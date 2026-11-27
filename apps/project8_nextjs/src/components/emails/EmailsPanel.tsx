@@ -3,7 +3,7 @@
 import { useState } from "react";
 import LoadingSpinner from "../common/LoadingSpinner";
 import { useEmailsPaginatedQuery } from "@project8/api-hooks/hooks/useEmailsPaginatedQuery";
-import { EmailEntity } from "@project8/domain/schema";
+import { EmailDto } from "@project8/api-hooks/types";
 import EmailDetailsPanel from "./EmailDetailsPanel";
 import { useSearchParams } from "next/navigation";
 import GoogleAuthStatus from "./GoogleAuthStatus";
@@ -15,7 +15,7 @@ export default function EmailsPanel() {
 	const googleAuthToken = useSearchParams().get("google_auth_token")!;
 
 	const [isActionInProgress, setActionInProgress] = useState(false);
-	const [selectedEmail, selectEmail] = useState<EmailEntity>();
+	const [selectedEmail, selectEmail] = useState<EmailDto>();
 
 	const queryClient = useQueryClient();
 	const { data: emails, isFetching, isError } = useEmailsPaginatedQuery();
@@ -66,7 +66,7 @@ export default function EmailsPanel() {
 							<h3>Results: {emails.length}</h3>
 						</div>
 					)}
-					{emails?.map((email: EmailEntity) => (
+					{emails?.map((email: EmailDto) => (
 						<li key={email.id} className="mb-2">
 							<div
 								className={`group hover:bg-accent flex w-full items-center justify-between rounded-lg px-3 py-2 text-white transition duration-75 hover:cursor-pointer ${

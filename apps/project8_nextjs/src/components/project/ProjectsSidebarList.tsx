@@ -1,6 +1,6 @@
 "use client";
 
-import { Project } from "@project8/domain/types";
+import { ProjectDto } from "@project8/api-hooks/types";
 import { useBookmarkedProjectsQuery } from "@project8/api-hooks/hooks/useBookmarkedProjectsQuery";
 import Link from "next/link";
 import LoadingSpinner from "../common/LoadingSpinner";
@@ -16,7 +16,7 @@ export default function ProjectsSidebarList() {
 			{isError && <div className="rounded-sm bg-red-700 p-2 text-lg text-white">Failed to fetch projects</div>}
 			{!isFetching &&
 				!isError &&
-				data?.map((project: Project) => (
+				data?.map((project: ProjectDto) => (
 					<li key={project.id}>
 						<Link
 							href={`/projects/${project.id}`}

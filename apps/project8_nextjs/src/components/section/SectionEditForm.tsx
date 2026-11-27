@@ -1,11 +1,11 @@
 import { FormEvent, useState } from "react";
 import InputTextLabeled from "../common/form/InputTextLabeled";
-import { Section } from "@project8/domain/types";
+import { SectionDto } from "@project8/api-hooks/types";
 import { useCreateSectionMutation, useUpdateSectionMutation } from "@project8/api-hooks/hooks/useSectionMutations";
 
 type Props = {
 	projectId: number;
-	section?: Section | undefined;
+	section?: SectionDto | undefined;
 	onCancel: () => void;
 	onDone: () => void;
 };
@@ -31,7 +31,7 @@ export default function SectionEditForm(props: Props) {
 		}
 
 		const callbacks = {
-			onSuccess: (result: Section) => {
+			onSuccess: (result: SectionDto) => {
 				console.info(result);
 				props.onDone();
 			},

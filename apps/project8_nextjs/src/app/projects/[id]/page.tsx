@@ -5,14 +5,14 @@ import PlusIcon from "@/components/common/icons/PlusIcon";
 import IssueEditForm from "@/components/issue/IssueEditForm";
 import SectionColumnDroppable, { SectionViewModel } from "@/components/section/SectionColumnDroppable";
 import SectionEditForm from "@/components/section/SectionEditForm";
-import { Issue, Section } from "@project8/domain/types";
+import { IssueDto, SectionDto } from "@project8/api-hooks/types";
 import { useEffect, useState, use } from "react";
 import { DragDropContext, DropResult } from "@hello-pangea/dnd";
 import IssueDetailed from "@/components/issue/IssueDetailed";
 import { useApiClient } from "@project8/api-hooks";
 import { useUpdateIssuePositionMutation } from "@project8/api-hooks/hooks/useIssueMutations";
 
-const generateSectionViewModel = (entity?: Section): SectionViewModel => {
+const generateSectionViewModel = (entity?: SectionDto): SectionViewModel => {
 	return {
 		id: entity ? entity.id : null,
 		entity,
@@ -36,8 +36,8 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 
 	const [modalContent, setModalContent] = useState(ModalContent.NONE);
 
-	const [sectionUA, setSectionUA] = useState<Section | undefined>(); // UA = Under Action
-	const [issueUA, setIssueUA] = useState<Issue | undefined>(); // UA = Under Action
+	const [sectionUA, setSectionUA] = useState<SectionDto | undefined>(); // UA = Under Action
+	const [issueUA, setIssueUA] = useState<IssueDto | undefined>(); // UA = Under Action
 
 	const apiClient = useApiClient();
 	const updateIssuePositionMutation = useUpdateIssuePositionMutation();
@@ -67,12 +67,7 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 			throw new Error("Failed to fetch issues for section with id=" + sectionId + " in project with id=" + projectId);
 		}
 
-		// TODO: use propper DTO via Honojs InferResponseType
-		return (await response.json()).map((issue) => ({
-			...issue,
-			createdAt: new Date(issue.createdAt),
-			updatedAt: issue.updatedAt ? new Date(issue.updatedAt) : null,
-		}));
+		return response.json();
 	};
 
 	const getSectionsForProject = async (projectId: number) => {
@@ -109,7 +104,7 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 		getIssuesForProjectSection(params.id, sectionId).then((issues) => setSectionIssues(sectionId, issues));
 	};
 
-	const setSectionIssues = (sectionId: number | null, issues: Issue[]) => {
+	const setSectionIssues = (sectionId: number | null, issues: IssueDto[]) => {
 		const sectionIndex = sections?.findIndex((section) => section.id === sectionId);
 		const newState = [...sections];
 		newState[sectionIndex].isLoading = false;
@@ -122,19 +117,19 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 		setModalContent(ModalContent.SECTION_EDIT);
 	};
 
-	const initIssueCreation = (section?: Section) => {
+	const initIssueCreation = (section?: SectionDto) => {
 		setIssueUA(undefined);
 		setSectionUA(section);
 		setModalContent(ModalContent.ISSUE_EDIT);
 	};
 
-	const initIssueEdition = (issue: Issue, section?: Section) => {
+	const initIssueEdition = (issue: IssueDto, section?: SectionDto) => {
 		setIssueUA(issue);
 		setSectionUA(section);
 		setModalContent(ModalContent.ISSUE_EDIT);
 	};
 
-	const showIssueDetails = (issue: Issue) => {
+	const showIssueDetails = (issue: IssueDto) => {
 		setIssueUA(issue);
 		setModalContent(ModalContent.ISSUE_DETAILS);
 	};
@@ -170,7 +165,7 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 		saveNewIssuePosition(+draggableId, newIssuePosition, destinationSection);
 	}
 
-	const calculateNewPosition = (index: number, issues: Issue[]): number => {
+	const calculateNewPosition = (index: number, issues: IssueDto[]): number => {
 		if (index === 0) {
 			return 0;
 		}

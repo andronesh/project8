@@ -3,7 +3,7 @@ import {
 	useDeleteIssueMutation,
 	useUpdateIssueMutation,
 } from "@project8/api-hooks/hooks/useIssueMutations";
-import { Issue, IssueStatus, IssueType, Section } from "@project8/domain/types";
+import { IssueDto, IssueStatus, IssueType, SectionDto } from "@project8/api-hooks/types";
 import { FormEvent, useState } from "react";
 import InputTextLabeled from "../common/form/InputTextLabeled";
 import InputSelectorLabeled from "../common/form/InputSelectorLabeled";
@@ -12,15 +12,15 @@ import LoadingSpinner from "../common/LoadingSpinner";
 
 type Props = {
 	projectId: number;
-	parent?: Issue;
-	section?: Section;
-	issue: Issue | undefined;
-	onSaved: (issue: Issue) => void;
+	parent?: IssueDto;
+	section?: SectionDto;
+	issue: IssueDto | undefined;
+	onSaved: (issue: IssueDto) => void;
 	onRemoved: () => void;
 	onCancel: () => void;
 };
 
-const deriveIssueType = (issue: Issue | undefined, parent: Issue | undefined): IssueType => {
+const deriveIssueType = (issue: IssueDto | undefined, parent: IssueDto | undefined): IssueType => {
 	if (issue) {
 		return issue.type;
 	}
@@ -30,7 +30,7 @@ const deriveIssueType = (issue: Issue | undefined, parent: Issue | undefined): I
 	return IssueType.TASK;
 };
 
-const deriveIssueStatus = (issue: Issue | undefined, parent: Issue | undefined): IssueStatus => {
+const deriveIssueStatus = (issue: IssueDto | undefined, parent: IssueDto | undefined): IssueStatus => {
 	if (issue) {
 		return issue.status;
 	}
@@ -73,7 +73,7 @@ export default function IssueEditForm(props: Props) {
 			description: formData.description ? formData.description : null,
 		};
 		const callbacks = {
-			onSuccess: (savedIssue: Issue) => props.onSaved(savedIssue),
+			onSuccess: (savedIssue: IssueDto) => props.onSaved(savedIssue),
 			onError: (error: Error) => window.alert(error.message),
 		};
 
