@@ -7,7 +7,7 @@ export function useAllProjectsQuery() {
 	return useQuery({
 		queryKey: ["projects"],
 		queryFn: async () => {
-			const response = await apiClient.api.projects.$get({ query: {} });
+			const response = await apiClient.projects.$get({ query: {} });
 
 			if (!response.ok) {
 				throw new Error("Failed to fetch all projects");

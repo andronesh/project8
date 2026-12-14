@@ -17,7 +17,7 @@ export function useCreateProjectMutation() {
 
 	return useMutation({
 		mutationFn: async (project: ProjectMutationPayload) => {
-			const response = await apiClient.api.projects.$post({
+			const response = await apiClient.projects.$post({
 				json: project,
 			});
 
@@ -39,7 +39,7 @@ export function useUpdateProjectMutation() {
 
 	return useMutation({
 		mutationFn: async ({ id, ...project }: UpdateProjectInput) => {
-			const response = await apiClient.api.projects[":id"].$put({
+			const response = await apiClient.projects[":id"].$put({
 				param: { id: String(id) },
 				json: project,
 			});

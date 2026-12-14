@@ -7,7 +7,7 @@ export function useEmailsPaginatedQuery() {
 	return useQuery({
 		queryKey: ["emails"],
 		queryFn: async () => {
-			const response = await apiClient.api.emails.$get({ query: {} });
+			const response = await apiClient.emails.$get({ query: {} });
 
 			if (!response.ok) {
 				throw new Error("Failed to fetch all emails");

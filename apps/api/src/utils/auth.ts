@@ -5,9 +5,10 @@ import { expo } from "@better-auth/expo";
 import { bearer } from "better-auth/plugins";
 import * as schema from "@project8/domain/schema";
 
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",");
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter((s) => s.length > 0);
 
 export const auth = betterAuth({
+	basePath: "/auth",
 	emailAndPassword: {
 		enabled: true,
 	},

@@ -7,7 +7,7 @@ export function useIssuesByProject(projectId: number) {
 	return useQuery({
 		queryKey: ["issues", { projectId }],
 		queryFn: async () => {
-			const response = await apiClient.api.issues.$get({
+			const response = await apiClient.issues.$get({
 				query: { projectId: String(projectId) },
 			});
 
@@ -27,7 +27,7 @@ export function useIssuesByProjectSection(projectId: number, sectionId: number |
 	return useQuery({
 		queryKey: ["issues", { projectId, sectionId }],
 		queryFn: async () => {
-			const response = await apiClient.api.issues.$get({
+			const response = await apiClient.issues.$get({
 				query: { projectId: String(projectId), sectionId: String(sectionId) },
 			});
 
@@ -48,7 +48,7 @@ export function useIssuesByParent(parentId: number) {
 		// queryKey: issueChildrenQuery(parentId),
 		queryKey: ["issues", { parentId }],
 		queryFn: async () => {
-			const response = await apiClient.api.issues.$get({ query: { parentId: String(parentId) } });
+			const response = await apiClient.issues.$get({ query: { parentId: String(parentId) } });
 
 			if (!response.ok) {
 				throw new Error("Failed to fetch children for issue with id=" + parentId);

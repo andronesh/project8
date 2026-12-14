@@ -9,7 +9,7 @@ export const useUpdateLinkMutation = () => {
 	return useMutation({
 		mutationFn: async ({ id, link }: { id: number; link: LinkEditableDto }) => {
 			console.log("Updating link", link);
-			const response = await apiClient.api.links[":id"].$put({ param: { id: String(id) }, json: link });
+			const response = await apiClient.links[":id"].$put({ param: { id: String(id) }, json: link });
 			if (!response.ok) {
 				const error = await response.json();
 				throw new Error(`Failed to update link (${response.status}): ${JSON.stringify(error)}`); // TODO: properly handle
@@ -27,7 +27,7 @@ export const useDeleteLinkMutation = () => {
 
 	return useMutation({
 		mutationFn: async (id: number) => {
-			const response = await apiClient.api.links[":id"].$delete({ param: { id: String(id) } });
+			const response = await apiClient.links[":id"].$delete({ param: { id: String(id) } });
 			if (!response.ok) {
 				const error = await response.json();
 				throw new Error(`Failed to delete link (${response.status}): ${JSON.stringify(error)}`); // TODO: properly handle

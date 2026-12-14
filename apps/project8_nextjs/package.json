@@ -8,10 +8,6 @@
 		"start": "next start",
 		"lint": "next lint"
 	},
-	"exports": {
-		"./api": "./src/api/app.ts",
-		"./types": "./src/types.ts"
-	},
 	"dependencies": {
 		"@project8/api": "workspace:*",
 		"@project8/api-hooks": "workspace:*",
@@ -22,7 +18,6 @@
 		"better-auth": "^1.4.9",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
-		"hono": "^4.13.8",
 		"lucide-react": "^0.548.0",
 		"next": "16.0.10",
 		"react": "19.2.0",

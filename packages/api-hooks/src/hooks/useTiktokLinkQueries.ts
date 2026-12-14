@@ -7,7 +7,7 @@ export function useFilteredTiktokLinks(recipesOnly: boolean) {
 	return useQuery({
 		queryKey: ["tiktokLinks", { recipesOnly }],
 		queryFn: async () => {
-			const response = await apiClient.api.tiktok.links.$get({ query: { recipes: String(recipesOnly) } });
+			const response = await apiClient.tiktok.links.$get({ query: { recipes: String(recipesOnly) } });
 
 			if (!response.ok) {
 				throw new Error("Failed to fetch tiktok links, recipes=" + recipesOnly);

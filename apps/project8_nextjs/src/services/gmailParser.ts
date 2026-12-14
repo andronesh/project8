@@ -25,7 +25,7 @@ export async function fetchAndSaveEmails(googleAccessToken: string) {
 const findEmailByGmailId = async (gmailId: string) => {
 	const apiClient = useApiClient();
 
-	const response = await apiClient.api.emails.$get({
+	const response = await apiClient.emails.$get({
 		query: { gmailId: String(gmailId) },
 	});
 
@@ -40,7 +40,7 @@ const findEmailByGmailId = async (gmailId: string) => {
 const saveEmail = async (gmailId: string) => {
 	const apiClient = useApiClient();
 
-	const response = await apiClient.api.emails.$post({
+	const response = await apiClient.emails.$post({
 		json: { gmailId },
 	});
 

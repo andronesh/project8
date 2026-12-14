@@ -3,13 +3,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { InferRequestType } from "hono/client";
 import { readApiResponseErrorMessage } from "../utils";
 
-export type CreateIssueInput = InferRequestType<ApiClient["api"]["issues"]["$post"]>["json"]; // TODO use this approach for DTOs
+export type CreateIssueInput = InferRequestType<ApiClient["issues"]["$post"]>["json"]; // TODO use this approach for DTOs
 
-export type UpdateIssueInput = InferRequestType<ApiClient["api"]["issues"][":id"]["$put"]>["json"] & {
+export type UpdateIssueInput = InferRequestType<ApiClient["issues"][":id"]["$put"]>["json"] & {
 	id: number;
 };
 
-export type UpdateIssuePositionInput = InferRequestType<ApiClient["api"]["issues"][":id"]["position"]["$patch"]>["json"] & {
+export type UpdateIssuePositionInput = InferRequestType<ApiClient["issues"][":id"]["position"]["$patch"]>["json"] & {
 	id: number;
 };
 
@@ -32,7 +32,7 @@ export function useCreateIssueMutation() {
 
 	return useMutation({
 		mutationFn: async (issue: CreateIssueInput) => {
-			const response = await apiClient.api.issues.$post({
+			const response = await apiClient.issues.$post({
 				json: issue,
 			});
 
@@ -52,7 +52,7 @@ export function useUpdateIssueMutation() {
 
 	return useMutation({
 		mutationFn: async ({ id, ...issue }: UpdateIssueInput) => {
-			const response = await apiClient.api.issues[":id"].$put({
+			const response = await apiClient.issues[":id"].$put({
 				param: { id: String(id) },
 				json: issue,
 			});
@@ -73,7 +73,7 @@ export function useDeleteIssueMutation() {
 
 	return useMutation({
 		mutationFn: async (id: number) => {
-			const response = await apiClient.api.issues[":id"].$delete({
+			const response = await apiClient.issues[":id"].$delete({
 				param: { id: String(id) },
 			});
 
@@ -91,7 +91,7 @@ export function useUpdateIssuePositionMutation() {
 
 	return useMutation({
 		mutationFn: async ({ id, ...positionData }: UpdateIssuePositionInput) => {
-			const response = await apiClient.api.issues[":id"].position.$patch({
+			const response = await apiClient.issues[":id"].position.$patch({
 				param: { id: String(id) },
 				json: positionData,
 			});

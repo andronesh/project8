@@ -27,7 +27,7 @@ export default function Index() {
 
 	async function fetchProjects() {
 		try {
-			const response = await apiClient.api.projects.$get({ query: { bookmarked: "true" } });
+			const response = await apiClient.projects.$get({ query: { bookmarked: "true" } });
 			if (!response.ok) {
 				const error = await response.json();
 				toast.show({

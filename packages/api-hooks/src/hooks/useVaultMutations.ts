@@ -18,7 +18,7 @@ export function useCreateVaultMutation() {
 
 	return useMutation({
 		mutationFn: async (vault: VaultMutationPayload) => {
-			const response = await apiClient.api.vaults.$post({
+			const response = await apiClient.vaults.$post({
 				json: vault,
 			});
 
@@ -40,7 +40,7 @@ export function useUpdateVaultMutation() {
 
 	return useMutation({
 		mutationFn: async ({ id, ...vault }: UpdateVaultInput) => {
-			const response = await apiClient.api.vaults[":id"].$put({
+			const response = await apiClient.vaults[":id"].$put({
 				param: { id: String(id) },
 				json: vault,
 			});

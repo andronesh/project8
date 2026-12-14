@@ -16,7 +16,7 @@ export function useCreateTiktokLinkMutation() {
 
 	return useMutation({
 		mutationFn: async (link: TiktokLinkCreateInput) => {
-			const response = await apiClient.api.tiktok.links.$post({
+			const response = await apiClient.tiktok.links.$post({
 				json: link,
 			});
 

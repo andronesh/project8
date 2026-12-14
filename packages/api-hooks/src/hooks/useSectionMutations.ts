@@ -18,7 +18,7 @@ export function useCreateSectionMutation() {
 
 	return useMutation({
 		mutationFn: async (section: CreateSectionInput) => {
-			const response = await apiClient.api.sections.$post({
+			const response = await apiClient.sections.$post({
 				json: section,
 			});
 
@@ -40,7 +40,7 @@ export function useUpdateSectionMutation() {
 
 	return useMutation({
 		mutationFn: async ({ id, ...section }: UpdateSectionInput) => {
-			const response = await apiClient.api.sections[":id"].$put({
+			const response = await apiClient.sections[":id"].$put({
 				param: { id: String(id) },
 				json: section,
 			});

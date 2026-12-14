@@ -3,7 +3,7 @@
 import React from "react";
 import { ApiHooksProvider, createApiClient } from "@project8/api-hooks";
 
-const apiBaseUrl = process.env.NEXT_PUBLIC_APP_URL_BASE ?? "http://localhost:3000";
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:3000";
 const apiClient = createApiClient(apiBaseUrl, {
 	init: { credentials: "include" },
 });

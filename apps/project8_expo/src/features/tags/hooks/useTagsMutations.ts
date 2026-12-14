@@ -8,7 +8,7 @@ export const useCreateTag = () => {
 
 	return useMutation({
 		mutationFn: async (tag: TagEditableDto) => {
-			const response = await apiClient.api.tags.$post({ json: tag });
+			const response = await apiClient.tags.$post({ json: tag });
 			if (!response.ok) {
 				const error = await response.json();
 				throw new Error(`Failed to create tag (${response.status}): ${JSON.stringify(error)}`); // TODO properly handle
@@ -26,7 +26,7 @@ export const useUpdateTag = () => {
 
 	return useMutation({
 		mutationFn: async ({ id, tag }: { id: number; tag: TagEditableDto }) => {
-			const response = await apiClient.api.tags[":id"].$put({ param: { id: String(id) }, json: tag });
+			const response = await apiClient.tags[":id"].$put({ param: { id: String(id) }, json: tag });
 			if (!response.ok) {
 				const error = await response.json();
 				throw new Error(`Failed to update tag (${response.status}): ${JSON.stringify(error)}`); // TODO: properly handle
@@ -44,7 +44,7 @@ export const useDeleteTag = () => {
 
 	return useMutation({
 		mutationFn: async (id: number) => {
-			const response = await apiClient.api.tags[":id"].$delete({ param: { id: String(id) } });
+			const response = await apiClient.tags[":id"].$delete({ param: { id: String(id) } });
 			if (!response.ok) {
 				const error = await response.json();
 				throw new Error(`Failed to delete tag (${response.status}): ${JSON.stringify(error)}`); // TODO: properly handle

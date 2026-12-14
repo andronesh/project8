@@ -7,7 +7,7 @@ export function useAllVaultsQuery() {
 	return useQuery({
 		queryKey: ["vaults"],
 		queryFn: async () => {
-			const response = await apiClient.api.vaults.$get({ query: {} });
+			const response = await apiClient.vaults.$get({ query: {} });
 
 			if (!response.ok) {
 				throw new Error("Failed to fetch all vaults");

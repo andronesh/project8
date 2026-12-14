@@ -7,7 +7,7 @@ export function useBookmarkedProjectsQuery() {
 	return useQuery({
 		queryKey: ["projects", { bookmarked: true }],
 		queryFn: async () => {
-			const response = await apiClient.api.projects.$get({
+			const response = await apiClient.projects.$get({
 				query: {
 					bookmarked: "true",
 				},

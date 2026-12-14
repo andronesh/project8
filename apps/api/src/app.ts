@@ -25,7 +25,7 @@ const allowedOrigins = allowedOriginsString
 
 const baseApp = new Hono<{
 	Variables: AppVariables;
-}>().basePath("/api");
+}>();
 
 export const app = baseApp
 	.use(

@@ -58,7 +58,7 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 	}, [fetchIssuesTrigger]);
 
 	const getIssuesForProjectSection = async (projectId: number, sectionId: number | null) => {
-		const response = await apiClient.api.issues.$get({
+		const response = await apiClient.issues.$get({
 			query: { projectId: String(projectId), sectionId: String(sectionId) },
 		});
 
@@ -71,7 +71,7 @@ export default function ProjectPage(props: { params: Promise<{ id: number }> }) 
 	};
 
 	const getSectionsForProject = async (projectId: number) => {
-		const response = await apiClient.api.sections.$get({
+		const response = await apiClient.sections.$get({
 			query: { projectId: String(projectId) },
 		});
 
