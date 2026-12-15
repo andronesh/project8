@@ -10,6 +10,7 @@ if (!authBaseURL) {
 
 export const authClient = createAuthClient({
 	baseURL: authBaseURL,
+	basePath: "/auth",
 	plugins: [
 		expoClient({
 			scheme: "project8",
